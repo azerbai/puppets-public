@@ -1,5 +1,61 @@
 # Changelog
 
+## 1.2.0 (2026-11-18)
+
+**Every version Puppets runs on:** Minecraft 1.16.5, 1.18.2, 1.19.2, 1.20.1, 1.20.4, 1.21.1, 1.21.4, 1.21.11 and 26.3
+(Fabric and Forge, plus NeoForge from 1.20.4; 26.3 on Fabric and NeoForge). 22 builds, each tested in game.
+
+**Puppets fight like players now.** Puppets at war used to walk at their enemy and swing. Now each team fights with a
+trained brain that picks its moves the way a PvP player does: crits, W-taps and S-taps, timing hits, circling, shield
+blocks, baits and counters, breaking shields with an axe, pulling in with a fishing rod, poking from the edge of reach,
+and backing off to eat and heal. It reads what its enemy does and changes its plan.
+
+- Two brains come with Puppets:
+  - **Maestro 4.8** (the default): the all-rounder. Reads how its enemy fights and picks a fight plan every 10 seconds.
+  - **Mae 5**: thinks twice a second, choosing one of 14 techniques for every exchange. Trained on 7,691 wars.
+- `/puppet brain` lists them. `/puppet brain <team> <brain>` gives a team a brain (add `learn` to have it keep learning
+  from its fights), `/puppet brain <team> off` goes back to the 1.1 way of fighting, and `/puppet brain default <brain>`
+  changes what teams use when nobody picks.
+- How good they are: against 1.1 puppets, Mae 5 won 72% of rounds (287–114, over standard kits, random kits and fights
+  where the 1.1 puppet had better gear), and Maestro 4.8 won 64% in its tests. Head to head they're about even: Mae 5
+  won 283 rounds to Maestro 4.8's 295.
+
+**Fight one yourself:** `/puppet duel [brain] [easy|normal|hard] [rounds]` spawns a puppet next to you with a copy of your
+kit and fights you, first to the rounds you ask for (one if you don't). Easy reacts slowly, misses and knows few moves;
+hard is everything it knows.
+
+**Difficulty in wars:** `/puppet war red blue skill easy|normal|hard`, or each team on its own with
+`/puppet tactics skill <team> easy|normal|hard|learning|basic` (basic is 1.1's plain fighting).
+
+**Squads:** from normal difficulty up, a team on foot fights together: everyone focuses the most hurt enemy near the
+squad, and nobody runs on ahead to get picked off alone.
+
+**Tournaments:** `/puppet bracket start <first to> <kit> <Name=brain:skill> ...` runs a knockout bracket where you stand,
+each match a duel in rounds, until there's a champion. For example
+`/puppet bracket start 3 stone Maestro=maestro4 Mae=mae5:hard Rookie=easy`. `/puppet bracket status` shows who's on,
+`/puppet bracket stop` ends it.
+
+**Broadcast camera:** `/puppet camera [on|off] [speed]`. Your view stays where you stand and turns after the fight like a
+camera operator would: it lets small moves go, eases in and out, and never whips round. Good for watching or recording
+a war. Moving the mouse hands the view back to you.
+
+**The Arena page:** a new page in the menu (O, then War, then Arena >) for all of the above: duel a brain at a difficulty,
+set each team's difficulty, start a tournament from a ready-made line-up, and switch on the camera.
+
+**Brains you can keep:** a team that's learning gets better at beating whoever it fights, you included.
+`/puppet tactics save <team> <name>` saves what it learned to `puppets/brains/<name>.json` (shared between worlds and easy
+to send to someone), and `/puppet tactics load <name> <team>` brings it back. `/puppet tactics stats` shows what each
+team has learned.
+
+**Driving mobs and puppets far away (fixed):** while you drive or watch a puppet or a mob puppet, the world around it now
+loads and draws however far you take it. Before, taking it past your view distance snapped the camera back to your body.
+Your body stays where you left it with its chunks kept loaded, and if anything hurts it while you're away, a warning
+shows above your hotbar. Your own hand and what you hold are no longer drawn in front of the puppet's eyes while you drive it.
+
+**Respawned puppets on 1.21.11 and 26.3 (fixed):** a puppet brought back with `/puppet <name> respawn` (or between a war's
+rounds) couldn't be hurt any more, because the game waited for a client that a puppet doesn't have. They now come back
+fully in the fight.
+
 ## 1.1.0 (2026-11-13)
 
 **Five more Minecraft versions.** Puppets now runs on 1.16.5, 1.18.2, 1.19.2, 1.20.4 and 1.21.4 as well, on Fabric and Forge, plus NeoForge from 1.20.4. That's nine versions and 22 builds in all. Every build passes the same in-game test: spawning, walking, jumping, following, scripts, the menu, driving, recording and replay, and inventory. The 1.16.5 build runs on Java 8, like the game itself.
