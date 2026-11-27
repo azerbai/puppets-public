@@ -1,5 +1,87 @@
 # Changelog
 
+## 1.3.0 (2026-11-27)
+
+Puppets that live and work alongside you, and that test your server. And two new brains.
+
+**Two new brains: Mae 6 and Faeling.** Pick them on the War page, with `/puppet brain <team> mae6` / `faeling`, or fight one yourself
+with `/puppet duel faeling`.
+- **Mae 6:** a small neural network picks the technique for every exchange (Mae 5 used a table), trained on 13,339
+  wars. Wins 75% of rounds against Puppets 1.1 and 54% head to head against Maestro 4.8.
+- **Faeling, the last Puppets brain:** Mae 6's choices, with a second network on the controls that decides every tick
+  how to move, strafe, sprint, jump, swing and block in close fights. Trained by trial over 405,164 duels, including
+  against copies made to find its weak spots. Tested in the 1.3 jar, it won 74% of rounds against Maestro 4.8
+  (236–85), 75% against Mae 5 (241–80), 72% against Mae 6 (245–95) and 97–100% against Puppets 1.1, over standard
+  kits, random kits and fights where its opponent had better gear.
+- Faeling is full strength on hard (and when no difficulty is set). On easy and normal it fights like Mae 6 with that
+  difficulty's limits, so it stays beatable. Bows, crossbows and guns are still Mae's.
+- A saved or copied Faeling keeps its tick network.
+
+**Companions:** "Bob, come with me" (or `/puppet Bob companion me`). A companion stays near you, fights monsters
+that come at either of you (with crits, keeping clear of a creeper about to blow), picks up what's lying about, and
+brings you its haul when its pockets fill ("Bob, give me your stuff" any time). It catches up if you get far ahead,
+and sleeps in a bed near you when you sleep, so it never holds the night up. "Bob, help me mine / chop / farm" has it
+work around wherever you are, and move with you.
+
+**Builders:** `/puppet <name> job builder structure <name> at <x y z> [rotate 90|180|270] [from <chest x y z>]`, or
+"Bob, build my_house there with stuff from that chest". A builder follows a structure block save (your world's, any
+built-in one like `minecraft:village/plains/houses/plains_small_house_1`, or a `.nbt` / Litematica `.litematic` in
+`puppets/structures`) block by block in survival: from the ground up, solid blocks before what hangs off them, digging
+out what's in the way, fetching materials from the chest and saying what it's short of. Several puppets given the same
+build share it out. `/puppet <name> job materials <structure>` lists what a build needs.
+
+**Daily life:** `/puppet <name> routine home <x y z> work <job...>`, or "Bob, live here and work as a farmer". By day
+it works its job; in the evening it walks home and sleeps in a bed there; in the morning it goes back to work. At home
+it takes food from its chest when it has none.
+
+**Orders in chat, 1.3:** "there", "here" and "that chest" mean what you're looking at (or where you stand); "then"
+chains orders ("Bob, go there then fish"), each starting when the one before is done. Jobs by name ("mine here",
+"chop trees over there and put the logs in that chest", "fish"), building, companions and routines all work from chat.
+
+**Test kit, for modders and server admins:**
+- `/puppet loadtest start <count> [radius <r>]`: puppets that play like players (roaming, mining, chopping, building,
+  fighting) fill the area, and every 10 seconds you get the server's tick time and which chunks the puppets cost the
+  most in. `/puppet loadtest stop` writes the report to `puppets/reports`.
+- `/puppet test run <name>` runs `puppets/tests/<name>.txt`: commands, `wait`, `test <title>`, `assert <command>`,
+  `waituntil <command> [timeout]`, and `same <name> <area>` (the first run saves what the area looks like; later runs
+  fail if it changed, so a recorded script replayed by a puppet becomes a regression test). Results to chat and to
+  `puppets/reports` as text and JUnit XML. An example comes with Puppets.
+- Headless for CI: start a server with `-Dpuppets.test=<file>`; it runs the scenario, then stops with exit code 0 if
+  everything passed and 1 if not.
+
+**Film tools:** `/puppet campath <name> add [seconds]` at each point of a shot, then `/puppet campath <name> play`:
+your view glides through the points on a smooth curve, worked out every frame. `/puppet scene <name> record <actor>`
+records you as one actor while the parts recorded so far play around you; `/puppet scene <name> play [campath <path>]`
+plays every part at once as one take, with the camera path if you give one.
+
+**Mob puppets 2.0:** right-click while you drive a mob uses its own power where you look: ghast fireballs, blaze fire
+charges, skeleton and pillager arrows, snow golem snowballs, witch potions, wither skulls, shulker bullets, llama spit,
+evoker fangs, the warden's sonic boom, and an enderman's teleport. Each has the mob's own recharge. Also
+`/puppet mob <name> power`.
+
+**In the menu:** the Jobs page has a new More page with all of this for the picked puppet: make it your companion
+(and what it helps with), give it a home and a day's work, build a structure where you're looking, record and play a
+camera path, and run a load test or the example test.
+
+**They carry on after a restart:** puppets already came back after a server restart; now they also go back to what they
+were doing: their job, routine, guarding, wandering or following, and companions to their owner (waiting for them if
+they aren't on yet).
+
+**Puppets don't hold the night up:** puppets aren't counted when players sleep, so the night skips as if only the real
+players were on (1.18.2 and newer; `puppetsCountForSleep` in the config turns counting them back on).
+
+**Works with Embeddium, Sodium and Rubidium:** since 1.2, Puppets crashed the game on load next to Sodium-based
+renderers (they replace the terrain setup that the possession camera hooked into). That hook is now skipped when one of
+them is installed; they already build terrain around the camera.
+
+**Bundled brains stay as shipped:** in 1.2, after a restart a world's saved copy of a bundled brain (Maestro 4.8,
+Mae 5) came back without being fixed and kept learning from every fight, drifting from the trained one. Bundled brains
+are now read fresh from Puppets each time the server starts.
+
+**Smaller things:** `/puppet <name> rightclick` now says what it clicked and what happened.
+
+**Every version:** 1.16.5, 1.18.2, 1.19.2, 1.20.1, 1.20.4, 1.21.1, 1.21.4, 1.21.11 and 26.3, on every loader, 22 builds.
+
 ## 1.2.0 (2026-11-18)
 
 **Every version Puppets runs on:** Minecraft 1.16.5, 1.18.2, 1.19.2, 1.20.1, 1.20.4, 1.21.1, 1.21.4, 1.21.11 and 26.3
