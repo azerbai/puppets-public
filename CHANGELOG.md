@@ -1,5 +1,39 @@
 # Changelog
 
+## 1.3.1 (2026-11-27)
+
+Fixes for 1.3, and a better way to see what a builder needs.
+
+**What a builder is short of, as items.** When a builder runs out, chat now says it once, in short ("Bob stopped
+builder: it's short of 129 blocks of 8 kinds, put them in its chest at ...") with a **[show what's missing]** button:
+click it (or hover for the whole list as text) and a chest window opens with exactly the missing items, laid out as
+they'd go in the chest. It's look-only: nothing comes out of it and nothing goes in. `/puppet <name> job missing` opens
+it any time, even after the builder stopped, and `/puppet <name> job materials <structure>` now shows a structure's
+whole bill of materials the same way. From the console both print the full list. No more lists cut off at "and 2 more".
+
+**A builder that can't open its chest says why**: a block or a cat on top keeps a chest shut.
+
+**Puppets with a daily routine sleep in their bed again.** At night a routine puppet walked to its exact home spot first
+and only then looked for its bed. If something stood on that spot's way (a chest beside the bed, the bed itself) it
+stood there all night, two blocks from a bed it never tried. Now it goes straight to its bed (fetching food from its
+chest on the way if it has none), and only waits at the home spot when there's no bed. Two puppets with one bed: one
+sleeps, the other waits.
+
+**The example test is safe to run on a world you play on.** In 1.3 it removed every puppet on the server, killed
+every mob, pet, villager, item frame and armour stand in loaded chunks, and cleared blocks near 0, 0. It now works in
+its own test area far out (x and z 29,990,000, up at y 200), touches only that area and its own puppet, and clears
+the area again when it's done. Baselines saved by the old one still match.
+
+**`/puppet test run` with a name that doesn't exist** says where it looked instead of "An unexpected error occurred",
+and a headless run (`-Dpuppets.test=...`) with a missing file now stops with exit code 1 instead of never finishing.
+
+**`/puppet tactics use <team> faeling`** (or any bundled brain) loads that brain, as `/puppet brain` does. Before, it
+started an empty brain with the same name.
+
+**A companion with nothing to hand over** says so, instead of walking over and standing there.
+
+**Every version:** 1.16.5, 1.18.2, 1.19.2, 1.20.1, 1.20.4, 1.21.1, 1.21.4, 1.21.11 and 26.3, on every loader, 22 builds.
+
 ## 1.3.0 (2026-11-27)
 
 Puppets that live and work alongside you, and that test your server. And two new brains.
