@@ -1,5 +1,69 @@
 # Changelog
 
+## 1.4.0 (2026-12-04)
+
+Puppets for everyone on the server, orders in plain words, and three new jobs for your base.
+
+**Puppets in survival.** Until now, puppets were for operators: everything went through /puppet. In 1.4, every player
+can have puppets of their own.
+- `/crew hire <name>`: a puppet joins next to you, empty-handed, in survival. It costs 8 emeralds by default
+  (`hireCost` in `puppets/config.json`, `""` for free), and each player can have 2 at a time (`maxPuppetsPerPlayer`).
+- It's yours: only you, the players you trust, and operators can give it orders, open its inventory or send it away.
+  "Bob, trust Alex" lets a friend give it orders too; "Bob, untrust Alex" takes that back; "Bob, who do you listen to?"
+  tells you who can.
+- Sneak and right-click your puppet to swap items with it: give it tools, food, armour and seeds, and take what it
+  gathered.
+- It only does what a player could do: walking, the jobs, companion, daily life, handing things over, eating,
+  sleeping. It doesn't get kits, creative mode, scripts, wars or other operator tools, and the places you send it
+  must be within 64 blocks of it or you (`survivalRange`).
+- If it dies, its things stay where it fell, it tells you where, and it's back at spawn 5 seconds later
+  (`respawnOwnedPuppets`).
+- `/crew` lists your puppets and what each is doing; `/crew <name> <order>` gives an order without chat;
+  `/crew <name> dismiss` sends it away and hands you what it carried.
+- A puppet can't take the name of a player who plays on your server (an op, someone on the whitelist, or anyone
+  who has joined before), since it would take their place in the player list.
+- Operators keep everything they had. A puppet an operator spawns with /puppet spawn belongs to them, so other
+  players can't order it unless they're trusted. `survivalPuppets: false` turns hiring off.
+
+**Chat orders, rebuilt.**
+- Many more orders, said many ways: "Bob, follow me", "follow me, Bob", "@Bob come here", "hey Bob, could you go five
+  blocks north please", "Bob and Sue, chop trees over there", "everyone, come here".
+- Small typos are fixed ("folow me", "smelt the stuf").
+- Puppets answer, to you only, in their own name: "<Bob> Following you." If an order can't be done, it says why
+  ("Sorry, that's too far away"). If it doesn't understand, it says so and suggests the closest order it knows,
+  instead of trying it as a command. Ops can still give a raw /puppet action ("Bob, job miner radius 8").
+- Questions: "where are you?" (with distance and direction), "what are you doing?", "how are you?" (health and
+  hunger), "what do you have?", "who do you listen to?", "help".
+- New orders: go 5 blocks north/left/forward, go to <x y z>, go to <player>, go home, back off, look at me, sit down,
+  follow him (whoever you're looking at), protect me, give me some iron, take this, hold your sword, equip armour, eat,
+  go to bed, wake up, open your inventory, drop everything, craft torches, carry stuff from here to that chest, sort that
+  chest, smelt the stuff in that chest, look after the animals, mine within 10 blocks.
+- "then" chains orders as before ("go there then fish"); "and then", "after that" and ";" work too.
+- "everyone, gg" in ordinary chat no longer makes every puppet say it didn't understand.
+- Chat shorthand and slips are understood: "wya", "wyd", "nvm", "c'mere", "u", "r", "follwo me", "stooop", "go twenty five
+  blocks east", "go to 100, 64, -20". Typo fixing only kicks in when the order as written isn't understood, so real words
+  stay as they are ("bread" isn't turned into "breed").
+- Orders can be listed with commas or "and": "mine, then come back", "come here and give me your stuff".
+- "Bob follow me" without the comma works too. Spoken to that way, a puppet only answers what it understands, so "bob is
+  lagging" stays quiet.
+- Help without a wall of text: "Bob, help" is one line with clickable topics (Moving, Work, Items, Asking, Owner). Each topic
+  shows its orders as chips: click one to put "Bob, <order>" in your chat box; hover for what it does. An order it doesn't
+  understand gets a clickable "Did you mean ...?" and a [help] link.
+- `/puppet parse <player> <chat line>` (operators) shows what a line would make puppets do, without doing it.
+
+**New jobs.**
+- **Sorter:** `/puppet <name> job sorter from <chest> [store <overflow chest>]`, or "Bob, sort that chest". Empties the
+  chest into the chests and barrels around it: each item goes to the one that already holds it, or to one with an item
+  frame on it showing that item. What has no home stays put, or goes to the overflow chest.
+- **Smelter:** `job smelter from <chest> [store <chest>]`, or "Bob, smelt the stuff in that chest". Keeps every
+  furnace, smoker and blast furnace in its area loaded (ores to blast furnaces, food to smokers) and fuelled, and brings
+  what's done back to the chest.
+- **Rancher:** `job rancher [from <food chest>] [store <chest>] [limit <n>]`, or "Bob, look after the animals". Breeds
+  each kind of animal up to the limit (12 by default) with the food it eats, shears sheep and picks up wool, eggs and
+  feathers.
+- New actions: `/puppet <name> eat`, `hold <item>`, `hand <player> [item]`, `receive` (takes what you're holding),
+  `sleep` (finds a bed within 16 blocks).
+
 ## 1.3.1 (2026-11-27)
 
 Fixes for 1.3, and a better way to see what a builder needs.
