@@ -1,5 +1,79 @@
 # Changelog
 
+## 1.4.1 (2026-12-11)
+
+An order wheel, jobs that look after themselves (spare tools, stocked chests, modded storage), and a few things for players
+without Puppets on their client.
+
+**The order wheel (G).** Press G, pick a puppet, then what it should do: Come here, Follow me, Go..., Work...,
+With me..., Items..., Ask..., Rest..., Stop. The ones with dots open a smaller wheel (Go... has There, Home, 10
+forward, Back off, Wander, Guard here). Once you pick an order, the wheel asks **Then...** (add another order, done
+after this one) or **Send**. The plan builds up along the top ("Pip: There > Come here"), Back goes up a wheel
+without losing it, and Undo takes the last order off. Send gives the whole plan as one order; only you see what you
+told it, and its answers come back in chat as usual.
+- Tap G and the wheel stays open; hold G, point, and let go over a slice to pick it. Number keys, right-click (back)
+  and Enter (send) work too.
+- With lots of puppets, the first wheel shows 7 at a time plus More..., and Everyone gives the same orders to all.
+- The slice you point at lights up, and what it does shows along the top before you pick it.
+- Some choices only show when they make sense: Home if the puppet has a home, Back to work if it had a job before
+  you called it away.
+- "There" and "that chest" mean what you're looking at when you Send.
+- Works for operators and for survival players' own puppets: the wheel only lists the puppets you may order. For
+  players who aren't operators, O now opens the wheel instead of a menu they can't use.
+
+**"Back to work".** Call a puppet away from its job ("come here", "give me your stuff") and "Bob, back to work" sends
+it back to the job (or daily routine) it had.
+
+**Spare tools.** Tell a working puppet where the spare tools are and it fetches a new one when one breaks, instead of
+stopping: "Bob, if your rod breaks, get one from that chest" (or "get new tools from that chest", or `supply <x y z>`
+on any job). A miner fetches a pickaxe that can break what's in its way, a fisher a rod. With no supply chest it looks
+in its store chest. It still stops, and says so, when the chest has none left.
+
+**Keeping a chest stocked: the stocker.** "Bob, keep that chest stocked with fishing rods made from this chest": it
+checks the chest now and then and, when there are fewer than it should be, crafts more at a crafting table from what's
+in the other chest and puts them in. Without "made" it fetches them from the other chest instead. "keep 16 torches in
+that chest" sets how many; otherwise it's a stack (4 of things that don't stack).
+`job stocker to <chest> item <id> [keep <n>] from <chest> [recipe <id>] [table <x y z>]`.
+
+**Modded storage.** Jobs now take from and put into blocks that have no chest screen, the way a hopper reaches them:
+Refined Storage and AE2 interfaces, drawers, botany pots, chiseled bookshelves, modded machines. So a crafter can take
+what a row of botany pots grew and put what it makes into your storage network. (An interface only hands out what it's
+set to export; putting things in works with any interface.) A Crafter (1.21+) is filled
+evenly, one item a slot, the way a hopper does it.
+
+**Farmers work the whole field.** A farmer told no area now works the field it's standing by, as far as the farmland
+goes (up to 48 blocks, across the water between beds), instead of a square around it, and says which field it took.
+`radius` still gives you the square. While nothing's ripe it takes what it picked to its chest, rather than waiting
+for full pockets. It tries a right-click first, so with a right-click harvest mod the plants stay in; otherwise it
+breaks and replants as before. `job farmer rightclick` never breaks a crop.
+
+**Choosing items.** `item` now takes a list and tags: `item iron_ingot,gold_ingot,#minecraft:logs`. "Bob, carry the iron
+from here to that chest" carries only the iron (the item name used to be ignored). A crafter now takes only the
+recipe's ingredients from its chest, not everything in it.
+
+**Clicking for you: `/crew me`.** The server clicks for your own player, the way it does for a puppet:
+`/crew me attack hold`, `/crew me use every 20`, `/crew me attack once`, `/crew me stop`. A held attack waits for the
+attack to recharge between hits and digs block after block; a held use with a fishing rod casts, waits for a bite,
+reels in and casts again. So a mob farm or a fishing spot keeps going while you
+look away. Also `/crew me drop [all]`, `/crew me swaphands` and `/crew me slot <1-9>`. Your client still moves you.
+Stops when you log off. `selfActions` in the config turns it off for players who aren't operators.
+
+**Swap bodies: `/crew swap <puppet>`.** You and a puppet swap places, inventories, health, hunger, experience and
+effects; swap again to go back. Works with any client, no mod needed. Operators can always swap. For other players
+it's off unless `bodySwap` is on in the config, and then only with a puppet they may order, within `survivalRange`.
+
+**Shadows for everyone: `/crew shadow`.** Players who aren't operators can now leave a puppet of themselves standing
+in for them when they log off (`survivalShadow` in the config; the server-wide `shadow` setting still applies).
+
+**More config:**
+- `respawnDelay`: seconds before an owned puppet gets up again (was always 5).
+- `survivalActions`: what survival players' puppets may be told to do, as a list of /puppet action names.
+- `realPlayerNames`: let hired puppets take the names of people who play on the server (off by default).
+
+**Smaller things:** "Bob, dig down here" is understood (it was only "dig here"). `/crew help` mentions the wheel. The wheel's Items... has Spare tools.
+
+**Fixed:** the Puppets menu pages were blurred over on 1.21.1 and 1.21.4, and darkened on 1.20.4.
+
 ## 1.4.0 (2026-12-04)
 
 Puppets for everyone on the server, orders in plain words, and three new jobs for your base.
